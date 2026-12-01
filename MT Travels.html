@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MT Travels – Flights, hotels, trains, cars and tours</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#F5F7FB;--surf:#fff;--ink:#0B1F3A;--mut:#5A6B85;--line:#DDE4EF;--navy:#0B1F3A;--blue:#1D4ED8;--gold:#F5B93B;--gold-ink:#2B1D00;--tint:#E9EFFB;--ok:#16A34A;
+--h:"Plus Jakarta Sans","Trebuchet MS",system-ui,sans-serif;--b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08131F;--surf:#0F2236;--ink:#EAF0FA;--mut:#9FB1C9;--line:#223A55;--tint:#142C45;--blue:#6EA0FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08131F;--surf:#0F2236;--ink:#EAF0FA;--mut:#9FB1C9;--line:#223A55;--tint:#142C45;--blue:#6EA0FF;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--b)}
+h1,h2,h3{font-family:var(--h);margin:0;letter-spacing:-.02em;line-height:1.15}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{color:#fff;position:relative;overflow:hidden;padding-bottom:96px;
+background:radial-gradient(900px 400px at 85% -10%,rgba(245,185,59,.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(59,130,246,.35),transparent 60%),linear-gradient(135deg,#071528,#0F2F66 70%,#12408A)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23ffffff' fill-opacity='.25'/%3E%3C/svg%3E")}
+.hero svg.arc{position:absolute;right:-40px;top:70px;width:560px;max-width:70%;opacity:.5;pointer-events:none}
+.hero .w{position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 23px var(--h);display:flex;align-items:center;gap:10px}
+.logo b{background:var(--gold);color:var(--gold-ink);border-radius:10px;padding:3px 9px;font-size:17px}
+.bar nav{display:flex;align-items:center;gap:22px;font-weight:500;font-size:15px}
+.bar nav a{opacity:.85}.bar nav a:hover{opacity:1}
+.bn{background:var(--gold);color:var(--gold-ink)!important;border-radius:10px;padding:9px 18px;font-weight:700;opacity:1!important}
+@media(max-width:700px){.bar nav a:not(.bn){display:none}}
+.intro{padding:34px 0 26px;max-width:640px}
+.intro h1{font-size:clamp(34px,6vw,56px);font-weight:800}
+.intro p{font-size:18px;opacity:.85;margin:14px 0 0}
+/* search */
+.sbox{background:var(--surf);color:var(--ink);border-radius:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);margin-bottom:-170px;position:relative}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);padding:6px 10px 0;gap:4px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font:600 15px var(--b);padding:13px 14px;white-space:nowrap;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--blue);border-color:var(--gold)}
+.sp{padding:20px 22px 24px}
+.tt{display:flex;gap:8px;margin-bottom:14px}
+.tt button{border:1.5px solid var(--line);background:none;color:var(--mut);border-radius:999px;font:600 14px var(--b);padding:7px 16px;cursor:pointer}
+.tt button[aria-pressed="true"]{background:var(--tint);color:var(--blue);border-color:var(--blue)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fl{position:relative}.fl[hidden]{display:none}
+.fl label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:5px}
+.fl input,.fl select{width:100%;padding:13px 40px 13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 16px var(--b)}
+.fl input[type=date]{padding-right:12px}
+.chev{position:absolute;right:4px;bottom:4px;width:38px;height:38px;border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px}
+.dd{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:6px;list-style:none;background:var(--surf);border:1px solid var(--line);border-radius:12px;max-height:240px;overflow:auto;z-index:30;box-shadow:0 18px 36px -14px rgba(0,0,0,.4)}
+.dd li{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+.dd li:hover,.dd li.on{background:var(--tint);color:var(--blue)}
+.dd li.none{color:var(--mut);cursor:default}
+.act{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.btn{background:var(--gold);color:var(--gold-ink);border:0;border-radius:12px;padding:14px 32px;font:800 16px var(--b);cursor:pointer}
+.btn:hover{filter:brightness(1.05)}
+.sw{background:var(--tint);color:var(--blue);border:0;border-radius:12px;padding:12px 16px;font:700 14px var(--b);cursor:pointer}
+#res{margin:0;flex:1;min-width:200px;color:var(--mut);font-size:15px}
+#res a{display:inline-block;margin-top:8px;background:#25D366;color:#08270F;border-radius:10px;padding:9px 16px;font-weight:700}
+#res ul{margin:6px 0 0;padding-left:18px;color:var(--ink)}
+/* content */
+main{padding-top:210px}
+@media(max-width:700px){main{padding-top:250px}}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:30px}
+.trust div{display:flex;gap:12px;align-items:flex-start;color:var(--mut);font-size:14px}
+.trust b{display:block;color:var(--ink);font-size:15px}
+.trust i{flex:0 0 34px;height:34px;border-radius:10px;background:var(--tint);display:grid;place-items:center;font-style:normal}
+section{padding:40px 0 6px}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.hd h2{font-size:clamp(24px,3.6vw,34px)}.hd p{margin:6px 0 0;color:var(--mut);max-width:52ch}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.sv button{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px 14px;text-align:left;cursor:pointer;color:var(--ink);font:700 16px var(--h)}
+.sv button span{display:block;font-size:28px;margin-bottom:8px}
+.sv button small{display:block;font:400 13px var(--b);color:var(--mut);margin-top:2px}
+.sv button:hover{border-color:var(--blue)}
+.off{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.of{border-radius:20px;padding:24px;color:#fff;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.of h3{font-size:22px}.of p{margin:6px 0 12px;opacity:.9;font-size:14px}
+.of a{align-self:flex-start;background:#fff;color:#0B1F3A;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.st{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px;counter-increment:s}
+.st::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font:800 16px var(--h);margin-bottom:12px}
+.st p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;color:var(--ink);font-family:var(--b)}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.why div{padding:6px 0}.why p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.faq details{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer}.faq p{margin:10px 0 0;color:var(--mut)}
+.ct{background:linear-gradient(135deg,#0B1F3A,#12408A);color:#fff;border-radius:24px;padding:32px 28px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+.ct h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}.ct p{margin:0;opacity:.88}
+.cb{display:flex;gap:12px;flex-wrap:wrap}.cb a{border-radius:12px;padding:13px 20px;font-weight:700}
+.wa{background:#25D366;color:#08270F}.em{background:#fff;color:#0B1F3A}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+.wf{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:#25D366;color:#08270F;font-weight:700;border-radius:999px;padding:13px 18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+footer{margin-top:50px;background:var(--navy);color:#C8D5EA;padding:34px 0 80px;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{margin-right:16px;opacity:.9}footer strong{color:#fff}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="arc" viewBox="0 0 560 260" fill="none" aria-hidden="true"><path d="M10 240C140 20 400 10 550 120" stroke="#F5B93B" stroke-width="2" stroke-dasharray="6 9"/><circle cx="10" cy="240" r="6" fill="#F5B93B"/><circle cx="550" cy="120" r="6" fill="#fff"/></svg>
+<div class="w">
+ <div class="bar"><a class="logo" href="#top"><b>MT</b>Travels</a>
+ <nav><a href="#services">Services</a><a href="#offers">Offers</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="bn" href="#contact">Book now</a></nav></div>
+ <div class="intro" id="top"><h1>Travel anywhere with confidence.</h1><p>Flights, hotels, trains, cars and tours from one trusted agency. Pick from the lists, send your request, and we confirm on WhatsApp.</p></div>
+
+ <div class="sbox">
+  <div class="tabs" role="tablist" aria-label="Services" id="tabs"></div>
+  <div class="sp">
+   <div class="tt" id="tt" hidden><button data-r="1" aria-pressed="true">Round trip</button><button data-r="0" aria-pressed="false">One way</button></div>
+   <div class="g" id="fields"></div>
+   <div class="act"><button class="btn" id="go">Search</button><button class="sw" id="swap" hidden>⇄ Swap</button><div id="res" aria-live="polite">Tap a field to choose from the list, or type to filter.</div></div>
+  </div>
+ </div>
+</div>
+</header>
+
+<main class="w">
+ <div class="trust">
+  <div><i>🔒</i><span><b>Secure payment</b>Payments use the latest industry standards</span></div>
+  <div><i>💬</i><span><b>Fast WhatsApp support</b>Quick replies to your booking questions</span></div>
+  <div><i>🧾</i><span><b>Clear pricing</b>We confirm the total before you pay</span></div>
+  <div><i>🤝</i><span><b>Trusted partners</b>Airlines, hotels and car providers</span></div>
+ </div>
+
+ <section id="services"><div class="hd"><div><h2>Everything for your trip</h2><p>Choose a service to start your search.</p></div></div>
+  <div class="sv" id="sv"></div></section>
+
+ <section id="offers"><div class="hd"><div><h2>Featured packages</h2><p>Message us for current rates and dates.</p></div></div>
+  <div class="off">
+   <div class="of" style="background:linear-gradient(160deg,#0F766E,#134E4A)"><h3>Umrah packages</h3><p>Flights, hotels and transport arranged together.</p><a data-q="Umrah package" href="#contact">Ask for a quote</a></div>
+   <div class="of" style="background:linear-gradient(160deg,#B45309,#7C2D12)"><h3>Dubai getaways</h3><p>Flight + hotel deals and desert safari tours.</p><a data-q="Dubai getaway" href="#contact">Ask for a quote</a></div>
+   <div class="of" style="background:linear-gradient(160deg,#1D4ED8,#1E3A8A)"><h3>Northern Pakistan tours</h3><p>Hunza, Skardu, Swat and Murree trips for families and groups.</p><a data-q="Northern Pakistan tour" href="#contact">Ask for a quote</a></div>
+   <div class="of" style="background:linear-gradient(160deg,#6D28D9,#3B0764)"><h3>Airport transfers</h3><p>Car and van pickup with a driver at major airports.</p><a data-q="Airport transfer" href="#contact">Ask for a quote</a></div>
+  </div></section>
+
+ <section><div class="hd"><div><h2>How booking works</h2></div></div>
+  <div class="steps">
+   <div class="st"><h3>Choose</h3><p>Pick your cities, dates, airline, hotel or car from the dropdown lists.</p></div>
+   <div class="st"><h3>Send your request</h3><p>Tap the WhatsApp button and your search is sent to us in one message.</p></div>
+   <div class="st"><h3>Confirm and travel</h3><p>We reply with prices and options. Pay securely and get your tickets.</p></div>
+  </div></section>
+
+ <section><div class="hd"><div><h2>Popular flight routes</h2><p>Tap a route to fill in the search.</p></div></div>
+  <div class="chips" id="rt"></div></section>
+
+ <section><div class="hd"><div><h2>Why travellers choose MT Travels</h2></div></div>
+  <div class="why">
+   <div><h3>One place for everything</h3><p>Flights, hotels, trains, cars and tours handled by one team.</p></div>
+   <div><h3>Local, personal service</h3><p>Talk to a real person on WhatsApp or email, not a call centre queue.</p></div>
+   <div><h3>Help with changes</h3><p>Need to change dates or cancel? We guide you through the airline or hotel rules.</p></div>
+   <div><h3>Group and family trips</h3><p>Ask for combined quotes for larger groups.</p></div>
+  </div></section>
+
+ <section id="faq"><div class="hd"><div><h2>Frequently asked questions</h2></div></div>
+  <div class="faq">
+   <details><summary>How do I book?</summary><p>Fill in the search, press Search, then tap the WhatsApp button. We reply with options and the total price.</p></details>
+   <details><summary>Which payment methods do you accept?</summary><p>Ask us on WhatsApp for the current options. We confirm the payment method before you pay.</p></details>
+   <details><summary>Can I change or cancel a booking?</summary><p>It depends on the airline or hotel fare rules. Message us and we will check for you.</p></details>
+   <details><summary>Do you help with visas and Umrah?</summary><p>Contact us with your travel dates and we will explain what we can arrange.</p></details>
+  </div></section>
+
+ <section id="contact"><div class="ct"><div><h2>Talk to MT Travels</h2><p>Message us for flight, hotel, train, car and tour bookings.</p><p style="margin-top:10px">WhatsApp: +92 336 3382850<br>Email: mttravelsagency786@gmail.com</p></div>
+  <div class="cb"><a class="wa" id="cwa" href="https://wa.me/923363382850" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="em" href="mailto:mttravelsagency786@gmail.com?subject=Booking%20enquiry">Send an email</a></div></div></section>
+</main>
+
+<a class="wf" href="https://wa.me/923363382850?text=Hello%20MT%20Travels%2C%20I%20want%20to%20book%20a%20trip." target="_blank" rel="noopener" aria-label="Chat with MT Travels on WhatsApp">WhatsApp us</a>
+<footer><div class="w"><span><strong>MT Travels</strong> © 2026. All rights reserved.</span><span><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></span></div></footer>
+
+<script>
+(function(){
+var S=function(s){return s.split("|")};
+var D={
+city:S("Karachi (KHI)|Lahore (LHE)|Islamabad (ISB)|Peshawar (PEW)|Quetta (UET)|Multan (MUX)|Faisalabad (LYP)|Sialkot (SKT)|Dubai (DXB)|Abu Dhabi (AUH)|Sharjah (SHJ)|Riyadh (RUH)|Jeddah (JED)|Madinah (MED)|Doha (DOH)|Muscat (MCT)|Istanbul (IST)|London (LHR)|Manchester (MAN)|New York (JFK)|Toronto (YYZ)|Kuala Lumpur (KUL)|Bangkok (BKK)|Singapore (SIN)"),
+airline:S("Any airline|PIA|Emirates|Qatar Airways|Etihad Airways|Saudia|Turkish Airlines|Airblue|Fly Jinnah|SereneAir|flydubai|Air Arabia|British Airways|Gulf Air"),
+hotel:S("Any hotel|Pearl-Continental Karachi|Pearl-Continental Lahore|Avari Lahore|Serena Hotel Islamabad|Marriott Islamabad|Movenpick Karachi|Atlantis The Palm, Dubai|Burj Al Arab, Dubai|Hilton Dubai|Makkah Clock Royal Tower|Hilton Madinah|Hotel near the airport|Budget guest house"),
+car:S("Any car|Suzuki Alto|Suzuki Cultus|Toyota Corolla|Honda City|Honda Civic|Kia Sportage|Hyundai Tucson|Toyota Fortuner|Toyota Land Cruiser|Toyota Hiace (van)|Coaster (bus)"),
+train:S("Any train|Green Line|Karakoram Express|Tezgam|Allama Iqbal Express|Awam Express|Eurostar London–Paris"),
+tour:S("Hunza Valley|Skardu|Swat Valley|Murree and Nathia Gali|Naran Kaghan|Umrah package|Dubai Desert Safari|Burj Khalifa visit|Istanbul city tour|Malaysia tour")};
+var P=S("1 person|2 people|3 people|4 people|5 people|6 people|7+ people");
+var F={
+flights:["Flights",[["From","city","Choose departure","from"],["To","city","Choose destination","to"],["Depart","date","","d1"],["Return","date","","ret"],["Airline","airline","Any airline","o"],["Travellers","sel"]]],
+hotels:["Hotels and homes",[["Destination","city","Choose a city","to"],["Hotel","hotel","Any hotel","o"],["Check in","date","","d1"],["Check out","date","","ret"],["Guests","sel"]]],
+trains:["Trains",[["From","city","Choose station","from"],["To","city","Choose station","to"],["Train","train","Any train","o"],["Date","date","","d1"],["Passengers","sel"]]],
+cars:["Cars",[["Pick-up city","city","Choose a city","from"],["Car","car","Any car","o"],["Pick up","date","","d1"],["Drop off","date","","ret"]]],
+tours:["Attractions and tours",[["Tour or attraction","tour","Choose a tour","to"],["Date","date","","d1"],["Travellers","sel"]]],
+combo:["Flight + hotel",[["From","city","Choose departure","from"],["To","city","Choose destination","to"],["Depart","date","","d1"],["Return","date","","ret"],["Hotel","hotel","Any hotel","o"],["Travellers","sel"]]]};
+var ICON={flights:"✈️",hotels:"🏨",trains:"🚆",cars:"🚗",tours:"🎟️",combo:"🧳"};
+var SUB={flights:"Airlines worldwide",hotels:"Stays and homes",trains:"Rail routes",cars:"Self-drive and vans",tours:"Day trips and packages",combo:"Bundle and save"};
+var cur="flights",rt=true,box=document.getElementById("fields"),res=document.getElementById("res"),open=null;
+function esc(){document.querySelectorAll(".dd").forEach(function(u){u.hidden=true});open=null}
+document.addEventListener("click",function(e){if(!e.target.closest(".fl"))esc()});
+function combo(id,ph,list,req){
+ var w=document.createElement("div"),i=document.createElement("input"),b=document.createElement("button"),u=document.createElement("ul");
+ i.id=id;i.placeholder=ph;i.autocomplete="off";i.setAttribute("role","combobox");i.setAttribute("aria-expanded","false");i.setAttribute("aria-controls",id+"l");
+ b.type="button";b.className="chev";b.textContent="▼";b.setAttribute("aria-label","Show list");
+ u.className="dd";u.id=id+"l";u.setAttribute("role","listbox");u.hidden=true;
+ function show(all){esc();var q=all?"":i.value.toLowerCase(),n=0;u.innerHTML="";
+  list.forEach(function(t){if(t.toLowerCase().indexOf(q)<0)return;n++;var li=document.createElement("li");li.textContent=t;li.setAttribute("role","option");
+   li.onmousedown=function(e){e.preventDefault();i.value=t==="Any airline"||t==="Any hotel"||t==="Any car"||t==="Any train"?"":t;u.hidden=true;i.setAttribute("aria-expanded","false")};u.appendChild(li)});
+  if(!n){var li=document.createElement("li");li.className="none";li.textContent="No match. You can still type your own.";u.appendChild(li)}
+  u.hidden=false;i.setAttribute("aria-expanded","true")}
+ i.onfocus=function(){show(true)};i.oninput=function(){show(false)};
+ i.onkeydown=function(e){if(e.key==="Escape")esc()};
+ b.onclick=function(){show(true);i.focus()};
+ w.appendChild(i);w.appendChild(b);w.appendChild(u);return w}
+function render(t){
+ cur=t;esc();box.innerHTML="";res.textContent="Tap a field to choose from the list, or type to filter.";
+ F[t][1].forEach(function(f,n){
+  var w=document.createElement("div");w.className="fl";w.dataset.k=f[3]||"";w.dataset.l=f[0];
+  var l=document.createElement("label");l.textContent=f[0];l.htmlFor="f"+n;w.appendChild(l);
+  var e;
+  if(f[1]==="sel"){e=document.createElement("select");P.forEach(function(p){var o=document.createElement("option");o.textContent=p;e.appendChild(o)});e.id="f"+n}
+  else if(f[1]==="date"){e=document.createElement("input");e.type="date";e.id="f"+n}
+  else{e=combo("f"+n,f[2],D[f[1]])}
+  w.appendChild(e);box.appendChild(w)});
+ document.querySelectorAll("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t)});
+ var two=(t==="flights"||t==="trains"||t==="combo");
+ document.getElementById("swap").hidden=!two;
+ document.getElementById("tt").hidden=!(t==="flights"||t==="combo");
+ setRt(true)}
+function setRt(v){rt=v;document.querySelectorAll("#tt button").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.r==="1")===v)});
+ var r=box.querySelector('[data-k="ret"]');if(r&&(cur==="flights"||cur==="combo"))r.hidden=!v}
+document.querySelectorAll("#tt button").forEach(function(b){b.onclick=function(){setRt(b.dataset.r==="1")}});
+document.getElementById("swap").onclick=function(){var a=box.querySelector('[data-k="from"] input'),c=box.querySelector('[data-k="to"] input');var t=a.value;a.value=c.value;c.value=t};
+var tabs=document.getElementById("tabs"),sv=document.getElementById("sv");
+Object.keys(F).forEach(function(k){
+ var b=document.createElement("button");b.role="tab";b.dataset.t=k;b.textContent=ICON[k]+" "+F[k][0];b.onclick=function(){render(k)};tabs.appendChild(b);
+ var c=document.createElement("button");var s=document.createElement("span");s.textContent=ICON[k];c.appendChild(s);c.appendChild(document.createTextNode(F[k][0]));
+ var m=document.createElement("small");m.textContent=SUB[k];c.appendChild(m);
+ c.onclick=function(){render(k);window.scrollTo({top:0,behavior:"smooth"})};sv.appendChild(c)});
+document.getElementById("go").onclick=function(){
+ var lines=[],ok=true;
+ box.querySelectorAll(".fl").forEach(function(w){
+  if(w.hidden)return;var e=w.querySelector("input,select"),v=e.value.trim(),o=w.dataset.k==="o";
+  if(!v&&!o){ok=false;e.style.borderColor="#DC2626"}else e.style.borderColor="";
+  if(v)lines.push(w.dataset.l+": "+v)});
+ if(!ok){res.textContent="Please complete the highlighted fields.";return}
+ var msg="Hello MT Travels, I want a quote.\nService: "+F[cur][0]+"\n"+lines.join("\n");
+ res.textContent="";var p=document.createElement("div");p.textContent="Your request:";var ul=document.createElement("ul");
+ lines.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li)});
+ var a=document.createElement("a");a.href="https://wa.me/923363382850?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener";a.textContent="Send on WhatsApp for a quote";
+ res.appendChild(p);res.appendChild(ul);res.appendChild(a)};
+var R=[["Karachi (KHI)","Dubai (DXB)"],["Lahore (LHE)","Dubai (DXB)"],["Islamabad (ISB)","Jeddah (JED)"],["Karachi (KHI)","Lahore (LHE)"],["Lahore (LHE)","London (LHR)"],["Islamabad (ISB)","Istanbul (IST)"],["Karachi (KHI)","Madinah (MED)"],["Lahore (LHE)","Doha (DOH)"],["Islamabad (ISB)","Kuala Lumpur (KUL)"],["Karachi (KHI)","Toronto (YYZ)"]];
+var rtE=document.getElementById("rt");
+R.forEach(function(r){var c=document.createElement("button");c.className="chip";c.textContent=r[0].split(" (")[0]+" to "+r[1].split(" (")[0];
+ c.onclick=function(){render("flights");box.querySelector('[data-k="from"] input').value=r[0];box.querySelector('[data-k="to"] input').value=r[1];window.scrollTo({top:0,behavior:"smooth"})};rtE.appendChild(c)});
+document.querySelectorAll("[data-q]").forEach(function(a){a.onclick=function(){document.getElementById("cwa").href="https://wa.me/923363382850?text="+encodeURIComponent("Hello MT Travels, please send me a quote for: "+a.dataset.q)}});
+render("flights");
+})();
+</script>
+</body>
+</html>
